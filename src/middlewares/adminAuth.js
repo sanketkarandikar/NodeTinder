@@ -13,14 +13,13 @@ export const adminAuth = (req, res, next) => {
 
 export const userAuth = async(req, res, next) => {
    const {token} = req.cookies;
-   console.log(token, '-----------')
-    const secret = jsonwebtoken.verify(token, "Sanket@k")
-    if (secret) {
-        const users = await User.find({emailId: req.body.emailId});
-        req.user = users;
+    const {_id} = jsonwebtoken.verify(token, "Sanket@k")
+    if (_id) {
+        const users = await User.findOne({_id });
+        req.loggedInUser = users;
+        console.log(req.loggedInUser);
+        next();
     } else {
         throw new Error('user not found');
     }
-     
-    next();
 }

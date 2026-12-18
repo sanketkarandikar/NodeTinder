@@ -41,8 +41,6 @@ route.post('/login', async(req, res) => {
     if(isPassowrdMatch) {
 
         const jwt = await user.getJWT();
-        console.log(jwt, '---JWT----');
-
         res.cookie('token', jwt);
         res.send('Login successful!');
     } else {
@@ -51,6 +49,10 @@ route.post('/login', async(req, res) => {
     }catch(err) {
         res.status(400).send(err.message);
     }
+})
+
+route.post('/logout', async (req, res) => {
+    res.cookie('token', null).send();
 })
 
 export default route;

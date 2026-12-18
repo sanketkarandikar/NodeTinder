@@ -14,3 +14,5 @@ export const validateSignupData = (req) => {
     }
 
 }
+
+export const validateProfileData = (req) => Object.keys(req.body).every((item) => ['firstName', 'lastName', 'age', 'gender'].includes(item));
