@@ -1,23 +1,26 @@
 import express from 'express';
-import { adminAuth } from './middlewares/adminauth.js';
+import { connectDB } from './config/database.js';
+import cookieParser from 'cookie-parser';
+import authRouter from './routes/auth.js';
+import profileRouter from './routes/profile.js';
 
 const app = express();
 
-app.use('/users', adminAuth, (req, res, next) => {
-    res.send('user loaded!');
-})
+app.use(express.json());
+app.use(cookieParser());
 
-app.use('/users/:id', (req, res) => {
-    console.log("Request Query = ", req.query);
-    console.log("Request Params = ", req.params);
-    adminAuth();
-    res.send({name: 'sanket', age: 34});
-})
+app.use('/', authRouter);
+app.use('/', profileRouter);
 
-app.use("/hello", (req, res) => {
-    res.send('Hello, UK!');
-})
 
-app.listen(3000);
+
+
+
+connectDB().then(() => {
+    console.log('DB Connected!');
+    app.listen(3000, () => {
+        console.log('Server Started!');
+    });
+}).catch((err) => console.log(err));
 
 
