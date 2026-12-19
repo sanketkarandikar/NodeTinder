@@ -17,7 +17,6 @@ export const userAuth = async(req, res, next) => {
     if (_id) {
         const users = await User.findOne({_id });
         req.loggedInUser = users;
-        console.log(req.loggedInUser);
         next();
     } else {
         throw new Error('user not found');

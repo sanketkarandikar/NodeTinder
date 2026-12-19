@@ -30,9 +30,7 @@ const userSchema = new mongoose.Schema({
 
 userSchema.methods.getJWT = async function() {
     const user = this;
-    return jsonwebtoken.sign({ _id: user._id }, 'Sanket@k', {
-        expiresIn: '1h'
-    });
+    return jsonwebtoken.sign({ _id: user._id }, 'Sanket@k');
 }
 
 export const User = mongoose.model("User", userSchema);

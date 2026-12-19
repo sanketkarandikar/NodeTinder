@@ -35,7 +35,6 @@ route.post('/login', async(req, res) => {
     if (!user) {
         throw new Error('User not found');
     } 
-
     const isPassowrdMatch = await bcrypt.compare(password, user?.password);
     
     if(isPassowrdMatch) {
